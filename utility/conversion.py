@@ -296,16 +296,7 @@ def convert_to(
 ) -> Dict[Any, Any]:
 
     if unit_category not in UNITS:
-        raise ValueError(f"UNKNOWN CATEGORY: {unit_category}")
-
-    if unit_category == "temperature":
-        if from_unit not in TEMPERATURE_TO_CELSIUS:
-            raise ValueError(f"UNKNOWN TEMPERATURE UNIT: {from_unit}")
-        if to_unit not in TEMPERATURE_FROM_CELSIUS:
-            raise ValueError(f"UNKNOWN TEMPERATURE UNIT: {to_unit}")
-
-        in_celsius = TEMPERATURE_TO_CELSIUS[from_unit](value_to_be_converted)
-        return round(TEMPERATURE_FROM_CELSIUS[to_unit](in_celsius), 6)
+        return {"result": None, "message": f"UNKNOWN CATEGORY: {unit_category}"}
 
     units = UNITS[unit_category]["units"]
 
