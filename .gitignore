@@ -1,0 +1,33 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.venv.
+.env 
+*.pyc
+/__pycache__
+.DS_Store
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Virtual environment
+.venv/
+
+# Environment variables
+.env
+
+# Lock file
+
+# Python version file
+
+# Mac
+.DS_Store
