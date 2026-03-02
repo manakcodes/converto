@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Body
-from converto.schemas.response_schema import ValidateResponseClass
-from converto.utility.conversion import convert_to
-from converto.utility.utility import api_response
+from ..schemas.response_schema import ValidateResponseClass
+from ..utility.conversion import convert_to
+from ..utility.utility import api_response
 
 
 PRESSURE_ROUTER = APIRouter(prefix="/pressure", tags=["PRESSURE"])

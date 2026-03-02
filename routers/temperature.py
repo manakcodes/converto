@@ -1,6 +1,7 @@
-from fastapi import APIRouter
-from converto.utility.conversion import convert_temperature
-from converto.utility.utility import api_response
+from fastapi import APIRouter, Body
+from ..schemas.response_schema import ValidateResponseClass
+from ..utility.conversion import convert_to
+from ..utility.utility import api_response
 
 
 TEMPERATURE_ROUTER = APIRouter(prefix="/temperature", tags=["TEMPERATURE"])
