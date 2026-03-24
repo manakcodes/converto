@@ -1,6 +1,9 @@
-from fastapi import FastAPI
-from .routers import (
+from fastapi import FastAPI, status
+from fastapi.responses import JSONResponse
+from datetime import datetime, timezone
+from routers import (
     health,
+    test,
     length,
     weight,
     angle,
@@ -17,52 +20,124 @@ from .routers import (
     time,
     volume,
 )
-import uvicorn
 
 
 app = FastAPI(
     title="converto",
-    description="unit converter API",
+    description="Fast, minimal and lightweight unit converter API built using FastAPI",
     version="1.0.0",
-    contact=None,
 )
 
+ALL_ROUTERS = [
+    health.HEALTH_ROUTER,
+    test.TEST_ROUTER,
+    length.LENGTH_ROUTER,
+    weight.WEIGHT_ROUTER,
+    angle.ANGLE_ROUTER,
+    area.AREA_ROUTER,
+    digital_storage.DIGITAL_STORAGE_ROUTER,
+    energy.ENERGY_ROUTER,
+    force.FORCE_ROUTER,
+    frequency.FREQUENCY_ROUTER,
+    temperature.TEMPERATURE_ROUTER,
+    power.POWER_ROUTER,
+    pressure.PRESSURE_ROUTER,
+    speed.SPEED_ROUTER,
+    luminance.LUMINANCE_ROUTER,
+    time.TIME_ROUTER,
+    volume.VOLUME_ROUTER,
+]
 
-@app.get("/")
-def root():
-    return {
-        "name": "converto",
-        "version": "1.0.0",
-        "description": "Unit Converter API",
-        "docs": "/docs",
-        "redocs": "/redoc",
-        "health": "/health",
-        "author": "manak",
-    }
+
+for router in ALL_ROUTERS:
+    app.include_router(router=router)
 
 
-app.include_router(health.HEALTH_ROUTER)
-app.include_router(length.LENGTH_ROUTER)
-app.include_router(weight.WEIGHT_ROUTER)
-app.include_router(angle.ANGLE_ROUTER)
-app.include_router(area.AREA_ROUTER)
-app.include_router(digital_storage.DIGITAL_STORAGE_ROUTER)
-app.include_router(energy.ENERGY_ROUTER)
-app.include_router(force.FORCE_ROUTER)
-app.include_router(frequency.FREQUENCY_ROUTER)
-app.include_router(temperature.TEMPERATURE_ROUTER)
-app.include_router(power.POWER_ROUTER)
-app.include_router(pressure.PRESSURE_ROUTER)
-app.include_router(speed.SPEED_ROUTER)
-app.include_router(luminance.LUMINANCE_ROUTER)
-app.include_router(time.TIME_ROUTER)
-app.include_router(volume.VOLUME_ROUTER)
+@app.get("/", status_code=status.HTTP_200_OK)
+async def index():
+    return JSONResponse(
+        status_code=200,
+        content={
+            "api": "converto",
+            "tagline": "16 unit categories. One consistent API.",
+            "version": "1.0.0",
+            "author": "manak",
+            "github": "https://github.com/manakcodes/converto",
+            "status": "RUNNING",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "about": "Converto is a fast, minimal and lightweight unit converter API built using FastAPI. Supports 16 unit categories with a consistent, predictable JSON response structure across all endpoints.",
+            "categories": [
+                {"name": "Length", "prefix": "/length", "example": "kilometer to mile"},
+                {"name": "Weight", "prefix": "/weight", "example": "kilogram to pound"},
+                {
+                    "name": "Temperature",
+                    "prefix": "/temperature",
+                    "example": "celsius to fahrenheit",
+                },
+                {"name": "Area", "prefix": "/area", "example": "square_meter to acre"},
+                {
+                    "name": "Volume",
+                    "prefix": "/volume",
+                    "example": "liter to us_gallon",
+                },
+                {
+                    "name": "Speed",
+                    "prefix": "/speed",
+                    "example": "kilometer_per_hour to knot",
+                },
+                {"name": "Time", "prefix": "/time", "example": "hour to second"},
+                {
+                    "name": "Digital Storage",
+                    "prefix": "/digital_storage",
+                    "example": "gigabyte to megabyte",
+                },
+                {
+                    "name": "Energy",
+                    "prefix": "/energy",
+                    "example": "joule to kilocalorie",
+                },
+                {
+                    "name": "Power",
+                    "prefix": "/power",
+                    "example": "watt to horsepower_mechanical",
+                },
+                {"name": "Pressure", "prefix": "/pressure", "example": "pascal to psi"},
+                {
+                    "name": "Frequency",
+                    "prefix": "/frequency",
+                    "example": "hertz to megahertz",
+                },
+                {
+                    "name": "Force",
+                    "prefix": "/force",
+                    "example": "newton to pound_force",
+                },
+                {"name": "Angle", "prefix": "/angle", "example": "degree to radian"},
+                {
+                    "name": "Luminance",
+                    "prefix": "/luminance",
+                    "example": "candela_per_m2 to foot_lambert",
+                },
+                {
+                    "name": "Fuel Economy",
+                    "prefix": "/fuel_economy",
+                    "example": "km_per_liter to mpg_us",
+                },
+            ],
+            "stats": {
+                "total_categories": 16,
+                "total_endpoints": 15,
+            },
+            "quick_links": {
+                "health": "/health/status",
+                "ping": "/health/ping",
+                "test": "/health/test",
+                "docs": "/docs",
+                "redoc": "/redoc",
+            },
+        },
+    )
 
 
 def main():
     print("Hello from converto!")
-
-
-if __name__ == "__main__":
-    main()
-    uvicorn.run(app="converto.main:app", host="127.0.0.1", port=8000, reload=True)

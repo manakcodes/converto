@@ -126,7 +126,7 @@ UNITS = {
             "millennium": 31_536_000_000,
         },
     },
-    # DIGITAL STORAGE — base: byte
+
     "digital_storage": {
         "base": "byte",
         "units": {
@@ -145,7 +145,7 @@ UNITS = {
             "pebibyte": 1_125_899_906_842_624,
         },
     },
-    # ENERGY — base: joule
+
     "energy": {
         "base": "joule",
         "units": {
@@ -164,7 +164,7 @@ UNITS = {
             "therm": 105_480_400,
         },
     },
-    # POWER — base: watt
+
     "power": {
         "base": "watt",
         "units": {
@@ -180,7 +180,7 @@ UNITS = {
             "calorie_per_second": 4.184,
         },
     },
-    # PRESSURE — base: pascal
+
     "pressure": {
         "base": "pascal",
         "units": {
@@ -197,7 +197,7 @@ UNITS = {
             "kgf_per_cm2": 98066.5,
         },
     },
-    # FREQUENCY — base: hertz
+
     "frequency": {
         "base": "hertz",
         "units": {
@@ -211,7 +211,7 @@ UNITS = {
             "millihertz": 0.001,
         },
     },
-    # ANGLE — base: degree
+
     "angle": {
         "base": "degree",
         "units": {
@@ -224,7 +224,7 @@ UNITS = {
             "milliradian": 0.057296,
         },
     },
-    # FORCE — base: newton
+
     "force": {
         "base": "newton",
         "units": {
@@ -237,7 +237,7 @@ UNITS = {
             "poundal": 0.138255,
         },
     },
-    # LUMINANCE — base: candela_per_m2
+
     "luminance": {
         "base": "candela_per_m2",
         "units": {

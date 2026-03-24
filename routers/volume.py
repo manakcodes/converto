@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Body
-from ..schemas.response_schema import ValidateResponseClass
-from ..utility.conversion import convert_to
-from ..utility.utility import api_response
+from schemas.response_schema import ValidateResponseClass
+from utility.conversion import convert_to
+from utility.utility import api_response
 
 
 VOLUME_ROUTER = APIRouter(prefix="/volume", tags=["VOLUME"])
